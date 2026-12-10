@@ -1,6 +1,6 @@
 <div align="center">
   <img src="./assets/banner.svg" width="100%" alt="沐子炫 · Zixuan Mu" />
-  <img src="./assets/typing.svg" width="100%" alt="Software Engineering @ ECNU · RDMA Datacenter Networks · Industrial Software · AI-Assisted Delivery" />
+  <img src="./assets/typing.svg?v=2" width="100%" alt="Software Engineering @ ECNU · RDMA Datacenter Networks · Industrial Software · AI-Assisted Delivery" />
 </div>
 
 ## 关于我
