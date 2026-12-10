@@ -73,7 +73,7 @@ function typingSvg() {
     </filter>
   </defs>
 
-  <rect x="0" y="0" width="${W}" height="${height}" fill="none"/>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="16" fill="#0d1220" stroke="#22304a"/>
   <rect x="${PAD_X}" y="18" width="4" height="${height - 36}" rx="2" fill="url(#tBar)"/>
 
   ${parts.join('\n  ')}
