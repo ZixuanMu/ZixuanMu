@@ -1,0 +1,54 @@
+name: refresh-assets
+
+on:
+  schedule:
+    - cron: '17 3 * * *'      # 每天 03:17 UTC 刷新一次
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - '.github/workflows/refresh-assets.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-assets
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 生成数据卡片
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: node tools/gen-stats.mjs
+
+      - name: 生成贡献蛇
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg
+            assets/snake-dark.svg?palette=github-dark
+
+      - name: 提交变化
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg assets/snake.svg assets/snake-dark.svg
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: refresh stats & snake"
+            git push
+          fi

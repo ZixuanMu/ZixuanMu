@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 生成物需要提交，别忽略 assets
+!assets/*.svg

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="沐子炫 Zixuan Mu">
+  <title>沐子炫 · Zixuan Mu</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#101a33"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+
+    <radialGradient id="orbA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e6edf3"/>
+      <stop offset="45%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+      <animate attributeName="x1" values="-0.4;0.2;-0.4" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0.6;1.2;0.6" dur="12s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#22d3ee"/>
+      <stop offset="70%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <clipPath id="frame"><rect x="0" y="0" width="1200" height="300" rx="18"/></clipPath>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+
+    <!-- 网格 -->
+    <g stroke="#7dd3fc" stroke-opacity="0.06" stroke-width="1">
+      <path d="M0 60 H1200 M0 130 H1200 M0 200 H1200 M0 270 H1200"/>
+      <path d="M120 0 V300 M300 0 V300 M480 0 V300 M660 0 V300 M840 0 V300 M1020 0 V300"/>
+    </g>
+
+    <!-- 漂浮光斑 -->
+    <circle cx="980" cy="70" r="150" fill="url(#orbA)" filter="url(#soft)">
+      <animate attributeName="cx" values="980;1010;940;980" dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="70;95;55;70" dur="13s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1080" cy="250" r="170" fill="url(#orbB)" filter="url(#soft)">
+      <animate attributeName="cx" values="1080;1030;1110;1080" dur="19s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="250;225;260;250" dur="15s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="260" r="140" fill="url(#orbC)" filter="url(#soft)">
+      <animate attributeName="cx" values="180;215;150;180" dur="21s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 名称 -->
+    <text x="80" y="150" font-size="86" font-weight="700" fill="url(#nameGrad)"
+          font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif"
+          letter-spacing="2">沐子炫</text>
+
+    <text x="80" y="196" font-size="26" font-weight="600" fill="#8b98a9"
+          font-family="'Segoe UI',system-ui,sans-serif" letter-spacing="6">ZIXUAN  MU</text>
+
+    <rect x="80" y="214" width="360" height="3" rx="1.5" fill="url(#rule)">
+      <animate attributeName="width" values="300;420;300" dur="10s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- 右侧信息 -->
+    <g font-family="'Segoe UI',system-ui,sans-serif" text-anchor="end">
+      <text x="1120" y="132" font-size="20" fill="#7dd3fc" font-weight="600">RDMA Datacenter Networks</text>
+      <text x="1120" y="164" font-size="20" fill="#a5b4fc" font-weight="600">Software Engineering · ECNU</text>
+      <text x="1120" y="196" font-size="20" fill="#f0abfc" font-weight="600">AI-Assisted Delivery</text>
+    </g>
+
+    <!-- 三颗呼吸点，纯装饰 -->
+    <g>
+      <circle cx="1120" cy="246" r="5" fill="#22d3ee">
+        <animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1098" cy="246" r="5" fill="#818cf8">
+        <animate attributeName="opacity" values="1;0.2;1" dur="2.4s" begin="0.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1076" cy="246" r="5" fill="#f472b6">
+        <animate attributeName="opacity" values="1;0.2;1" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <rect width="1200" height="300" fill="url(#vignette)"/>
+    <rect x="0.5" y="0.5" width="1199" height="299" rx="18" fill="none" stroke="#7dd3fc" stroke-opacity="0.22"/>
+  </g>
+</svg>
